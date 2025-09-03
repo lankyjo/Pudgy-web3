@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary Colors */
+    --color-primary: #2B5CE6; /* blue-600 */
+    --color-primary-foreground: #FFFFFF; /* white */
+    
+    /* Secondary Colors */
+    --color-secondary: #87CEEB; /* sky-blue */
+    --color-secondary-foreground: #1E293B; /* slate-800 */
+    
+    /* Accent Colors */
+    --color-accent: #FF6B35; /* orange-500 */
+    --color-accent-foreground: #FFFFFF; /* white */
+    
+    /* Background Colors */
+    --color-background: #FAFBFC; /* gray-50 */
+    --color-foreground: #1E293B; /* slate-800 */
+    
+    /* Surface Colors */
+    --color-card: #F1F5F9; /* slate-100 */
+    --color-card-foreground: #1E293B; /* slate-800 */
+    
+    /* Popover Colors */
+    --color-popover: #FFFFFF; /* white */
+    --color-popover-foreground: #1E293B; /* slate-800 */
+    
+    /* Muted Colors */
+    --color-muted: #F1F5F9; /* slate-100 */
+    --color-muted-foreground: #64748B; /* slate-500 */
+    
+    /* Border & Input */
+    --color-border: #E2E8F0; /* slate-200 */
+    --color-input: #FFFFFF; /* white */
+    --color-ring: #2B5CE6; /* blue-600 */
+    
+    /* Status Colors */
+    --color-success: #10B981; /* emerald-500 */
+    --color-success-foreground: #FFFFFF; /* white */
+    
+    --color-warning: #F59E0B; /* amber-500 */
+    --color-warning-foreground: #FFFFFF; /* white */
+    
+    --color-error: #EF4444; /* red-500 */
+    --color-error-foreground: #FFFFFF; /* white */
+    
+    --color-destructive: #EF4444; /* red-500 */
+    --color-destructive-foreground: #FFFFFF; /* white */
+    
+    /* Brand Specific Colors */
+    --color-arctic-blue: #E8F4FD; /* blue-50 */
+    --color-coral-warmth: #FF6B6B; /* red-400 */
+    --color-aurora-gold: #FCD34D; /* yellow-300 */
+    --color-penguin-belly: #10B981; /* emerald-500 */
+    --color-ice-sheet: #F8FAFC; /* slate-50 */
+    --color-deep-ocean: #1E293B; /* slate-800 */
+    --color-penguin-gray: #64748B; /* slate-500 */
+    --color-penguin-beak: #DC2626; /* red-600 */
+  }
+
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .font-accent {
+    font-family: 'Fredoka One', cursive;
+  }
+}
+
+@layer components {
+  .penguin-waddle {
+    animation: waddle 1.2s ease-in-out infinite;
+  }
+  
+  @keyframes waddle {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-2px) rotate(-2deg); }
+    75% { transform: translateX(2px) rotate(2deg); }
+  }
+  
+  .aurora-glow {
+    background: linear-gradient(45deg, var(--color-primary), var(--color-coral-warmth), var(--color-aurora-gold));
+    background-size: 200% 200%;
+    animation: aurora 3s ease-in-out infinite;
+  }
+  
+  @keyframes aurora {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  .ice-crystal-shadow {
+    box-shadow: 0 4px 6px rgba(43, 92, 230, 0.1), 0 1px 3px rgba(43, 92, 230, 0.08);
+  }
+  
+  .penguin-hover {
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  .penguin-hover:hover {
+    transform: rotate(15deg) scale(1.05);
+  }
+}
