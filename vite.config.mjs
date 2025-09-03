@@ -5,17 +5,23 @@ import tagger from "@dhiwise/component-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  // This changes the out put dir from dist to build
-  // comment this out if that isn't relevant for your project
   build: {
-    outDir: "build",
-    chunkSizeWarningLimit: 2000,
+    // ✅ Use dist for Vercel (default expected output folder)
+    outDir: "dist",
+    chunkSizeWarningLimit: 3000, // you can raise this to silence large bundle warnings
   },
-  plugins: [tsconfigPaths(), react(), tagger()],
+  plugins: [
+    tsconfigPaths(),
+    react(),
+    tagger(),
+  ],
   server: {
-    port: "4028",
-    host: "0.0.0.0",
+    port: 4028,            // dev server port
+    host: "0.0.0.0",       // allow external access
     strictPort: true,
-    allowedHosts: ['.amazonaws.com', '.builtwithrocket.new']
-  }
+    allowedHosts: [
+      ".amazonaws.com",
+      ".builtwithrocket.new"
+    ],
+  },
 });
